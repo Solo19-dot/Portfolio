@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Solomon Kalombo — Web Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=DM+Sans:ital,wght@0,400;0,500;0,600;1,400&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0A0D1D;
+    --surface:#12162B;
+    --surface-2:#191F3C;
+    --border:#262C4E;
+    --indigo:#5266F0;
+    --indigo-light:#8B96FF;
+    --gold:#E8B75A;
+    --gold-dim:#8A6E36;
+    --text:#EDEFFA;
+    --text-muted:#8B92B4;
+    --text-faint:#5B6284;
+
+    --display:'Space Grotesk', sans-serif;
+    --body:'DM Sans', sans-serif;
+    --mono:'JetBrains Mono', monospace;
+
+    --max-w:680px;
+    --edge:24px;
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  @media (prefers-reduced-motion: reduce){
+    html{scroll-behavior:auto;}
+    *{animation-duration:0.001ms !important; animation-iteration-count:1 !important; transition-duration:0.001ms !important;}
+  }
+
+  body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:var(--body);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+    overflow-x:hidden;
+  }
+
+  body::before{
+    content:"";
+    position:fixed;
+    inset:0;
+    background:
+      radial-gradient(ellipse 600px 400px at 15% -5%, rgba(82,102,240,0.18), transparent 60%),
+      radial-gradient(ellipse 500px 500px at 100% 20%, rgba(232,183,90,0.06), transparent 55%);
+    pointer-events:none;
+    z-index:0;
+  }
+
+  a{color:inherit;text-decoration:none;}
+  ::selection{background:var(--indigo); color:#fff;}
+
+  a:focus-visible, button:focus-visible, .tab:focus-visible{
+    outline:2px solid var(--gold);
+    outline-offset:3px;
+    border-radius:4px;
+  }
+
+  section{
+    position:relative;
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:88px var(--edge);
+    z-index:1;
+  }
+
+  h1,h2,h3{font-family:var(--display); font-weight:600; letter-spacing:-0.02em;}
+
+  .eyebrow{
+    font-family:var(--mono);
+    font-size:12.5px;
+    letter-spacing:0.14em;
+    text-transform:uppercase;
+    color:var(--gold);
+    display:flex;
+    align-items:center;
+    gap:10px;
+    margin-bottom:18px;
+  }
+  .eyebrow::before{
+    content:"";
+    width:7px;height:7px;border-radius:50%;
+    background:var(--gold);
+    box-shadow:0 0 0 4px rgba(232,183,90,0.15);
+  }
+
+  /* ===== NAV ===== */
+  nav{
+    position:sticky; top:0; z-index:50;
+    backdrop-filter:blur(14px);
+    background:rgba(10,13,29,0.75);
+    border-bottom:1px solid var(--border);
+  }
+  .nav-inner{
+    max-width:var(--max-w);
+    margin:0 auto;
+    padding:16px var(--edge);
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+  }
+  .nav-mark{
+    font-family:var(--mono);
+    font-size:14px;
+    font-weight:500;
+    color:var(--text);
+  }
+  .nav-mark span{color:var(--gold);}
+  .nav-links{display:flex; gap:26px; font-size:14px; color:var(--text-muted);}
+  .nav-links a{transition:color .2s;}
+  .nav-links a:hover{color:var(--text);}
+  @media (max-width:520px){ .nav-links{gap:16px; font-size:12.5px;} }
+
+  /* ===== HERO ===== */
+  .hero{padding-top:64px; padding-bottom:60px;}
+  .hero h1{
+    font-size:clamp(34px, 7vw, 50px);
+    line-height:1.06;
+    margin-bottom:16px;
+  }
+  .hero h1 .last{color:var(--indigo-light);}
+  .hero p.lede{
+    color:var(--text-muted);
+    font-size:16.5px;
+    max-width:52ch;
+    margin-bottom:32px;
+  }
+  .cta-row{display:flex; gap:14px; flex-wrap:wrap; margin-bottom:56px;}
+  .btn{
+    font-family:var(--body);
+    font-weight:600;
+    font-size:14.5px;
+    padding:12px 22px;
+    border-radius:8px;
+    cursor:pointer;
+    transition:transform .15s ease, box-shadow .15s ease, background .15s ease;
+    display:inline-flex; align-items:center; gap:8px;
+  }
+  .btn-primary{background:var(--indigo); color:#fff; border:1px solid var(--indigo);}
+  .btn-primary:hover{transform:translateY(-2px); box-shadow:0 10px 24px -8px rgba(82,102,240,0.6);}
+  .btn-ghost{background:transparent; color:var(--text); border:1px solid var(--border);}
+  .btn-ghost:hover{border-color:var(--indigo-light); color:var(--indigo-light); transform:translateY(-2px);}
+
+  /* ===== CODE PANEL (signature) ===== */
+  .code-panel{
+    border:1px solid var(--border);
+    border-radius:12px;
+    background:var(--surface);
+    overflow:hidden;
+    box-shadow:0 30px 60px -30px rgba(0,0,0,0.7);
+  }
+  .code-tabs{
+    display:flex;
+    background:var(--surface-2);
+    border-bottom:1px solid var(--border);
+    overflow-x:auto;
+  }
+  .tab{
+    font-family:var(--mono);
+    font-size:12.5px;
+    color:var(--text-faint);
+    background:transparent;
+    border:none;
+    padding:12px 16px;
+    cursor:pointer;
+    white-space:nowrap;
+    border-right:1px solid var(--border);
+    border-bottom:2px solid transparent;
+    transition:color .2s, background .2s;
+  }
+  .tab:hover{color:var(--text-muted);}
+  .tab.active{color:var(--gold); background:var(--surface); border-bottom:2px solid var(--gold);}
+  .code-dots{display:flex; gap:6px; align-items:center; padding:0 14px;}
+  .code-dots span{width:9px; height:9px; border-radius:50%; background:var(--border);}
+
+  .code-body{
+    font-family:var(--mono);
+    font-size:12.5px;
+    line-height:1.75;
+    padding:20px;
+    color:#B7BEE0;
+    min-height:190px;
+    white-space:pre-wrap;
+    word-break:break-word;
+  }
+  .code-body .c1{color:var(--indigo-light);}
+  .code-body .c2{color:var(--gold);}
+  .code-body .c3{color:#7FE0C6;}
+  .code-body .c4{color:var(--text-faint);}
+  .cursor{
+    display:inline-block; width:7px; height:14px;
+    background:var(--gold); margin-left:2px;
+    animation:blink 1s step-end infinite;
+    vertical-align:middle;
+  }
+  @keyframes blink{50%{opacity:0;}}
+
+  /* ===== SECTION HEADS ===== */
+  .sec-head{margin-bottom:36px;}
+  .sec-head h2{font-size:clamp(24px,4vw,30px);}
+  .sec-head p{color:var(--text-muted); font-size:15px; margin-top:8px;}
+
+  /* ===== ABOUT ===== */
+  #about p{color:var(--text-muted); font-size:16px; margin-bottom:16px;}
+  #about p strong{color:var(--text); font-weight:600;}
+  .fact-row{
+    display:flex; flex-wrap:wrap; gap:10px;
+    margin-top:28px;
+  }
+  .fact{
+    font-family:var(--mono); font-size:12px;
+    color:var(--text-muted);
+    border:1px solid var(--border);
+    border-radius:20px;
+    padding:7px 14px;
+  }
+  .fact b{color:var(--gold); font-weight:500;}
+
+  /* ===== EDUCATION TIMELINE ===== */
+  .timeline{position:relative; padding-left:28px;}
+  .timeline::before{
+    content:""; position:absolute; left:5px; top:6px; bottom:6px;
+    width:1px; background:linear-gradient(var(--indigo), transparent 95%);
+  }
+  .t-item{position:relative; padding-bottom:36px;}
+  .t-item:last-child{padding-bottom:0;}
+  .t-dot{
+    position:absolute; left:-28px; top:4px;
+    width:11px; height:11px; border-radius:50%;
+    background:var(--bg); border:2px solid var(--indigo-light);
+  }
+  .t-item.current .t-dot{background:var(--gold); border-color:var(--gold); box-shadow:0 0 0 5px rgba(232,183,90,0.15);}
+  .t-date{font-family:var(--mono); font-size:12px; color:var(--gold); letter-spacing:.04em; margin-bottom:6px;}
+  .t-item h3{font-size:17px; margin-bottom:4px;}
+  .t-org{color:var(--text-muted); font-size:14px; margin-bottom:10px;}
+  .t-subjects{display:flex; flex-wrap:wrap; gap:7px;}
+  .t-subjects span{
+    font-size:12px; color:var(--text-muted);
+    background:var(--surface); border:1px solid var(--border);
+    padding:4px 10px; border-radius:6px;
+  }
+
+  /* ===== SKILLS ===== */
+  .skill-group{margin-bottom:26px;}
+  .skill-group h3{
+    font-family:var(--mono); font-weight:500; font-size:12.5px;
+    text-transform:uppercase; letter-spacing:.1em;
+    color:var(--text-faint); margin-bottom:12px;
+  }
+  .skill-tags{display:flex; flex-wrap:wrap; gap:9px;}
+  .skill-tags span{
+    font-size:13.5px; color:var(--text);
+    background:var(--surface); border:1px solid var(--border);
+    padding:7px 13px; border-radius:7px;
+    transition:border-color .2s, color .2s;
+  }
+  .skill-tags span:hover{border-color:var(--indigo-light); color:var(--indigo-light);}
+
+  /* ===== PROJECTS ===== */
+  .project{
+    border:1px solid var(--border);
+    background:var(--surface);
+    border-radius:12px;
+    padding:26px;
+    margin-bottom:20px;
+    transition:border-color .25s, transform .25s;
+  }
+  .project:hover{border-color:var(--indigo); transform:translateY(-3px);}
+  .project-top{display:flex; justify-content:space-between; align-items:flex-start; gap:12px; margin-bottom:10px;}
+  .project h3{font-size:18px;}
+  .project-tag{
+    font-family:var(--mono); font-size:10.5px; letter-spacing:.06em;
+    color:var(--gold); border:1px solid var(--gold-dim);
+    padding:4px 9px; border-radius:5px; white-space:nowrap;
+    text-transform:uppercase;
+  }
+  .project p{color:var(--text-muted); font-size:14.5px; margin-bottom:14px;}
+  .project-stack{display:flex; flex-wrap:wrap; gap:7px;}
+  .project-stack span{
+    font-family:var(--mono); font-size:11px; color:var(--indigo-light);
+    background:rgba(82,102,240,0.1); padding:4px 9px; border-radius:5px;
+  }
+  .project-link{
+    display:inline-flex; align-items:center; gap:6px;
+    font-size:13px; color:var(--text-muted); margin-top:14px;
+  }
+
+  .academic-list{margin-top:8px;}
+  .academic-item{
+    display:flex; gap:14px; padding:16px 0;
+    border-bottom:1px solid var(--border);
+  }
+  .academic-item:last-child{border-bottom:none;}
+  .academic-item .n{font-family:var(--mono); color:var(--text-faint); font-size:13px; padding-top:2px;}
+  .academic-item h4{font-size:15px; margin-bottom:4px;}
+  .academic-item p{color:var(--text-muted); font-size:13.5px;}
+
+  /* ===== CONTACT ===== */
+  #contact{padding-bottom:100px;}
+  .contact-card{
+    border:1px solid var(--border);
+    background:linear-gradient(155deg, var(--surface), var(--surface-2));
+    border-radius:14px;
+    padding:36px 28px;
+  }
+  .contact-card h2{font-size:26px; margin-bottom:10px;}
+  .contact-card p{color:var(--text-muted); font-size:15px; margin-bottom:26px; max-width:44ch;}
+  .contact-list{display:flex; flex-direction:column; gap:14px;}
+  .contact-row{
+    display:flex; align-items:center; gap:12px;
+    font-size:14.5px; color:var(--text);
+    padding:12px 14px;
+    border:1px solid var(--border);
+    border-radius:8px;
+    transition:border-color .2s, background .2s;
+  }
+  a.contact-row:hover{border-color:var(--indigo-light); background:rgba(82,102,240,0.06);}
+  .contact-row .ico{
+    font-family:var(--mono); font-size:11px; color:var(--gold);
+    width:26px; height:26px; border-radius:6px;
+    display:flex; align-items:center; justify-content:center;
+    border:1px solid var(--gold-dim); flex-shrink:0;
+  }
+  .contact-row .meta{color:var(--text-faint); font-size:12px; display:block; margin-top:2px;}
+
+  footer{
+    max-width:var(--max-w); margin:0 auto; padding:28px var(--edge) 60px;
+    display:flex; justify-content:space-between; align-items:center;
+    font-size:12.5px; color:var(--text-faint); font-family:var(--mono);
+    flex-wrap:wrap; gap:10px;
+  }
+
+  /* ===== REVEAL ===== */
+  .reveal{opacity:0; transform:translateY(18px); transition:opacity .7s ease, transform .7s ease;}
+  .reveal.in{opacity:1; transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <div class="nav-mark">solomon<span>.</span>dev</div>
+    <div class="nav-links">
+      <a href="#work">Work</a>
+      <a href="#education">Education</a>
+      <a href="#skills">Skills</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="eyebrow">Blantyre, Malawi</div>
+  <h1>Solomon Kalombo<br><span class="last">builds web systems that small businesses actually use.</span></h1>
+  <p class="lede">Computing &amp; Information Systems graduate at NACIT. I've shipped a booking platform, led a search-visibility overhaul, and I'm currently prototyping mobile UI in Flutter.</p>
+  <div class="cta-row">
+    <a href="#work" class="btn btn-primary">See my work</a>
+    <a href="#contact" class="btn btn-ghost">Get in touch</a>
+  </div>
+
+  <div class="code-panel">
+    <div class="code-tabs" role="tablist" aria-label="Project code samples">
+      <button class="tab active" data-tab="0">miracle-sc.md</button>
+      <button class="tab" data-tab="1">event-hire.js</button>
+      <button class="tab" data-tab="2">airtel_home.dart</button>
+    </div>
+    <div class="code-body" id="codeBody"></div>
+  </div>
+</section>
+
+<section id="about">
+  <div class="sec-head reveal">
+    <div class="eyebrow">About</div>
+    <h2>Practical computing, applied.</h2>
+  </div>
+  <div class="reveal">
+    <p>I'm an <strong>enthusiastic, detail-oriented</strong> Computing and Information Systems student, building toward a BSc (Hons) at NACIT on top of two completed NCC diplomas. I like the parts of software that touch real operations — <strong>databases, interfaces, and the small business logic in between</strong>.</p>
+    <p>Most of what I've built has come from actual client needs: a chair-and-tent hire company that needed online bookings, a security consultancy that needed to be findable on Google, a telecom homepage that needed a better bundle-sharing flow. I care about shipping things people will genuinely use, not just demos.</p>
+    <div class="fact-row">
+      <div class="fact"><b>Based in</b> Blantyre, Malawi</div>
+      <div class="fact"><b>Focus</b> Web &amp; mobile UI</div>
+      <div class="fact"><b>Stack</b> PHP · JS · MySQL · React · Flutter</div>
+      <div class="fact"><b>Status</b> Open to entry-level roles</div>
+    </div>
+  </div>
+</section>
+
+<section id="work">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Selected Work</div>
+    <h2>Projects for real businesses</h2>
+    <p>Client and independent builds where I owned the implementation end to end.</p>
+  </div>
+
+  <div class="project reveal">
+    <div class="project-top">
+      <h3>Mar &amp; Mar Investments — Event Hire Booking System</h3>
+      <span class="project-tag">Client work</span>
+    </div>
+    <p>A web-based booking platform for a Blantyre chair-and-tent hire business. Customers browse inventory and book directly; the flow closes with an on-page payment panel showing FDH Bank transfer details alongside mobile money options, replacing what used to be manual email confirmations. Built on a custom gold, charcoal &amp; ivory design system to match the brand. This is the link to the website;   
+         https://marandmar2026.site.je/   </p>
+    <div class="project-stack">
+      <span>PHP</span><span>MySQLi</span><span>Vanilla JS</span><span>HTML/CSS</span>
+    </div>
+  </div>
+
+
+
+ 
+
+  <div class="sec-head reveal" style="margin-top:52px; margin-bottom:8px;">
+    <div class="eyebrow">Academic Projects</div>
+    <h2 style="font-size:20px;">Built for coursework at NACIT</h2>
+  </div>
+  <div class="academic-list reveal">
+    <div class="academic-item">
+      <span class="n">01</span>
+      <div>
+        <h4>Dynamic Website Development Project</h4>
+        <p>A multi-page, responsive website built with HTML/CSS and PHP.</p>
+      </div>
+    </div>
+    <div class="academic-item">
+      <span class="n">02</span>
+      <div>
+        <h4>Database Design Project</h4>
+        <p>ERDs, a structured relational database, and SQL queries built from scratch.</p>
+      </div>
+    </div>
+    <div class="academic-item">
+      <span class="n">03</span>
+      <div>
+        <h4>HCI Prototype</h4>
+        <p>Interface mockups designed around usability and accessibility principles.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Education</div>
+    <h2>Qualifications</h2>
+  </div>
+  <div class="timeline reveal">
+    <div class="t-item current">
+      <span class="t-dot"></span>
+      <div class="t-date">2025 — Present</div>
+      <h3>BSc (Hons) Computing Information Systems</h3>
+      <div class="t-org">NACIT · In progress</div>
+      <div class="t-subjects">
+        <span>Information &amp; Content Management</span>
+        <span>Human Computer Interaction &amp; Design</span>
+        <span>Requirements Management</span>
+        <span>Database Management &amp; Administration</span>
+        <span>Computing Project</span>
+      </div>
+    </div>
+    <div class="t-item">
+      <span class="t-dot"></span>
+      <div class="t-date">2024 — 2025</div>
+      <h3>NCC Level 5 Advanced Diploma in Computing with Business Management</h3>
+      <div class="t-org">NACIT</div>
+      <div class="t-subjects">
+        <span>Websites</span>
+        <span>Database Design &amp; Development</span>
+        <span>Information Systems Analysis</span>
+        <span>Business IT Project</span>
+      </div>
+    </div>
+    <div class="t-item">
+      <span class="t-dot"></span>
+      <div class="t-date">2023 — 2024</div>
+      <h3>NCC Level 4 Diploma in Computing with Business Management</h3>
+      <div class="t-org">NACIT</div>
+      <div class="t-subjects">
+        <span>Computer Networks</span>
+        <span>Website Design &amp; Development</span>
+        <span>eBusiness</span>
+        <span>Computer Systems</span>
+        <span>Database Fundamentals</span>
+        <span>Business Management Essentials</span>
+      </div>
+    </div>
+    <div class="t-item">
+      <span class="t-dot"></span>
+      <div class="t-date">2022</div>
+      <h3>Malawi School Certificate of Education</h3>
+      <div class="t-org">James Chiona Catholic High School</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="sec-head reveal">
+    <div class="eyebrow">Skills</div>
+    <h2>Technical &amp; soft skills</h2>
+  </div>
+  <div class="reveal">
+    <div class="skill-group">
+      <h3>Languages &amp; Frameworks</h3>
+      <div class="skill-tags">
+        <span>HTML</span><span>CSS</span><span>JavaScript</span><span>PHP</span>
+        <span>SQL</span><span>React.js</span><span>Flutter / Dart</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Systems &amp; Design</h3>
+      <div class="skill-tags">
+        <span>Database Design &amp; Management (MySQL)</span>
+        <span>Information Systems Analysis &amp; Design</span>
+        <span>Network Fundamentals</span>
+        <span>Systems Troubleshooting &amp; IT Support</span>
+        <span>Microsoft Office Suite</span>
+      </div>
+    </div>
+    <div class="skill-group">
+      <h3>Working style</h3>
+      <div class="skill-tags">
+        <span>Problem Solving</span><span>Adaptability</span><span>Communication</span>
+        <span>Teamwork</span><span>Attention to Detail</span><span>Time Management</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="contact-card reveal">
+    <h2>Let's build something.</h2>
+    <p>Open to entry-level IT, software, and technical support roles — and always happy to talk about a new web project.</p>
+    <div class="contact-list">
+      <a class="contact-row" href="mailto:solomonkalombo9@gmail.com">
+        <span class="ico">@</span>
+        <span>solomonkalombo9@gmail.com<span class="meta">Email</span></span>
+      </a>
+      <a class="contact-row" href="tel:+265992064873">
+        <span class="ico">#</span>
+        <span>+265 992 064 873 <span class="meta">Phone / WhatsApp</span></span>
+      </a>
+      <div class="contact-row" style="cursor:default;">
+        <span class="ico">*</span>
+        <span>P.O. Box 2290, Blantyre, Malawi <span class="meta">Location</span></span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>© 2026 Solomon Kalombo</span>
+  <span>Designed &amp; built in Blantyre</span>
+</footer>
+
+<script>
+  // ---- Code panel content ----
+  const samples = [
+    `<span class="c4">// miracle-sc.md — digital visibility notes</span>
+<span class="c1">## Task</span>
+- [x] Configure <span class="c2">Google Search Console</span>
+- [x] Submit <span class="c2">Google Business Profile</span>
+- [x] Fix WordPress rendering issues
+- [ ] Build keyword-targeted service pages
+<span class="c3">status: shipped to MD ✓</span>`,
+
+    `<span class="c1">function</span> confirmBooking(order) {
+  <span class="c1">const</span> total = calcHireCost(order.items);
+  showPaymentPanel({
+    bank: <span class="c3">"FDH Bank"</span>,
+    momo: [<span class="c3">"Airtel Money"</span>, <span class="c3">"TNM Mpamba"</span>],
+    amount: total
+  });
+  <span class="c4">// no more email confirmations —</span>
+  <span class="c4">// customer pays right on the page</span>
+}`,
+
+    `<span class="c1">class</span> <span class="c2">BundleShareCard</span> <span class="c1">extends</span> StatelessWidget {
+  <span class="c4">// homepage widget for Airtel Malawi concept</span>
+  @override
+  Widget build(BuildContext context) {
+    <span class="c1">return</span> ActionTile(
+      icon: Icons.swap_horiz,
+      label: <span class="c3">"Share a bundle"</span>,
+    );
+  }
+}`
+  ];
+
+  const codeBody = document.getElementById('codeBody');
+  const tabs = document.querySelectorAll('.tab');
+  let typing = null;
+
+  function typeInto(html){
+    clearTimeout(typing);
+    codeBody.innerHTML = '';
+    const temp = document.createElement('div');
+    temp.innerHTML = html;
+    const full = temp.innerHTML;
+    let i = 0;
+    const step = Math.max(2, Math.floor(full.length / 90));
+    function tick(){
+      i += step;
+      codeBody.innerHTML = full.slice(0, i) + '<span class="cursor"></span>';
+      if(i < full.length){ typing = setTimeout(tick, 8); }
+      else { codeBody.innerHTML = full + '<span class="cursor"></span>'; }
+    }
+    tick();
+  }
+
+  tabs.forEach(tab => {
+    tab.addEventListener('click', () => {
+      tabs.forEach(t => t.classList.remove('active'));
+      tab.classList.add('active');
+      typeInto(samples[tab.dataset.tab]);
+    });
+  });
+
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(reduceMotion){
+    codeBody.innerHTML = samples[0] + '<span class="cursor"></span>';
+  } else {
+    typeInto(samples[0]);
+  }
+
+  // ---- Scroll reveal ----
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+</script>
+
+</body>
+</html>
